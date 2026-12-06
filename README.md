@@ -33,4 +33,4 @@ Open `index.html` in a browser, or serve the folder with any static server.
 
 ## Live site
 
-_Link added after deployment._
+https://mehemmedeli-code.github.io/SITE_Babayev_Mahammadali_Personal_Project/
