@@ -301,3 +301,121 @@ p { max-width: 65ch; }
   .title-block > div { border-right: 0; border-bottom: 1px solid var(--line); }
   .title-block > div:nth-last-child(2) { border-bottom: 1px solid var(--line); }
 }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid var(--line);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s var(--ease);
+}
+.btn:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.btn--primary:hover { background: #ffa264; border-color: #ffa264; }
+
+/* Marks text that is still waiting for real content — must not ship */
+.placeholder {
+  outline: 1px dashed var(--accent);
+  outline-offset: 6px;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Home — hero
+   ========================================================================== */
+.hero {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding-block: calc(var(--nav-height) + 3rem) 3rem;
+}
+
+.hero__name {
+  margin-block: 1.25rem 1.75rem;
+  font-size: clamp(3rem, 7.5vw, 6rem);
+  line-height: 0.95;
+}
+
+.hero__intro {
+  font-size: 1.15rem;
+  color: var(--ink-dim);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.hero__figure {
+  justify-self: center;
+  width: min(100%, 26rem);
+}
+.hero__figure figcaption { display: block; margin-top: 1.5rem; }
+
+/* Photo inside a drafting frame with orange crop marks at the corners */
+.frame {
+  position: relative;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.frame::before {
+  --c: linear-gradient(var(--accent), var(--accent));
+  content: "";
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  background:
+    var(--c) top left / 22px 2px, var(--c) top left / 2px 22px,
+    var(--c) top right / 22px 2px, var(--c) top right / 2px 22px,
+    var(--c) bottom left / 22px 2px, var(--c) bottom left / 2px 22px,
+    var(--c) bottom right / 22px 2px, var(--c) bottom right / 2px 22px;
+  background-repeat: no-repeat;
+}
+.frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Entrance: text rises in, photo is "revealed" from the bottom like a print */
+.hero__text > * { animation: rise 0.8s var(--ease) both; }
+.hero__text > :nth-child(2) { animation-delay: 0.08s; }
+.hero__text > :nth-child(3) { animation-delay: 0.16s; }
+.hero__text > :nth-child(4) { animation-delay: 0.24s; }
+.frame img { animation: develop 1.1s 0.2s var(--ease) both; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@keyframes develop {
+  from { clip-path: inset(100% 0 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: calc(var(--nav-height) + 2.5rem);
+  }
+  .hero__figure { width: min(100%, 22rem); }
+}
