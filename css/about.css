@@ -1,0 +1,82 @@
+/* ==========================================================================
+   About page — page head, view toggle, résumé, and the "Build the Bot" game
+   ========================================================================== */
+
+.about-head { padding-bottom: 2.5rem; }
+.about-head h1 { margin-bottom: 1rem; }
+.about-head__lead { color: var(--ink-dim); font-size: 1.1rem; }
+
+/* ---------- Play / Read toggle ---------- */
+.view-toggle {
+  display: inline-flex;
+  margin-top: 1.75rem;
+  border: 1px solid var(--line);
+}
+.view-toggle[hidden] { display: none; }
+.view-toggle button {
+  padding: 0.7rem 1.2rem;
+  background: none;
+  border: 0;
+  color: var(--ink-dim);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+.view-toggle button + button { border-left: 1px solid var(--line); }
+.view-toggle button:hover { color: var(--ink); }
+.view-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+
+/* ==========================================================================
+   Résumé (plain view)
+   ========================================================================== */
+.resume {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.resume[hidden] { display: none; }
+
+.resume__section {
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  background: rgba(15, 47, 87, 0.55);
+}
+.resume__section:nth-child(3) { grid-row: span 2; }   /* skills is the longest */
+
+.resume__section h2 {
+  margin-block: 0.6rem 1rem;
+  font-size: 1.5rem;
+}
+.resume__section p + p { margin-top: 0.9rem; }
+.resume__section a { color: var(--accent); }
+
+.resume__list li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+.resume__list li:first-child { border-top: 0; padding-top: 0; }
+.resume__list li > span:last-child {
+  flex-basis: 100%;
+  color: var(--ink-dim);
+}
+
+/* Skill level tag */
+.tag {
+  align-self: center;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .resume { grid-template-columns: 1fr; }
+  .resume__section:nth-child(3) { grid-row: auto; }
+}

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -38,9 +39,160 @@
   </header>
 
   <main id="main">
-    <section class="page-head container">
+    <section class="page-head about-head container">
       <span class="label">Sheet 02 — About</span>
-      <h1>About</h1>
+      <h1>About me</h1>
+      <p class="about-head__lead">
+        Two ways to read this page: drive the bot through the workshop and assemble it
+        part by part — or skip straight to the plain résumé.
+      </p>
+      <div class="view-toggle" role="group" aria-label="Choose how to read this page" hidden>
+        <button type="button" data-view="game" aria-pressed="true">Play · Build the Bot</button>
+        <button type="button" data-view="resume" aria-pressed="false">Read · Résumé</button>
+      </div>
+    </section>
+
+    <!-- Gamified résumé. Shown by js/about.js; stays hidden without JavaScript. -->
+    <section class="game container" id="game" aria-label="Build the Bot game" hidden>
+      <div class="game__map">
+        <div class="board" tabindex="0"
+             aria-label="Workshop map. Use arrow keys or W A S D to move the bot, or click a tile.">
+          <svg class="board__route" viewBox="0 0 9 7" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="1.5,5.5 1.5,1.5 4.5,3.5 7.5,1.5 7.5,5.5" />
+          </svg>
+          <div class="board__bot" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="1.5" x2="12" y2="6" />
+              <rect x="4.5" y="6" width="15" height="11" rx="2" />
+              <circle class="board__eye" cx="9.5" cy="11.5" r="1.7" />
+              <circle class="board__eye" cx="14.5" cy="11.5" r="1.7" />
+              <rect x="6.5" y="18" width="4" height="4" />
+              <rect x="13.5" y="18" width="4" height="4" />
+            </svg>
+          </div>
+        </div>
+        <p class="game__hint label">Arrow keys / WASD to drive · or tap a tile or station</p>
+        <ol class="game__stations"></ol>
+      </div>
+
+      <div class="game__side">
+        <div class="game__assembly">
+          <svg class="robot" viewBox="0 0 200 240" role="img" aria-labelledby="robot-title">
+            <title id="robot-title">Robot assembly progress</title>
+            <g class="part" data-part="antenna">
+              <line x1="100" y1="22" x2="100" y2="48" />
+              <circle cx="100" cy="16" r="6" />
+            </g>
+            <g class="part" data-part="sensors">
+              <rect x="62" y="48" width="76" height="52" rx="8" />
+              <circle class="robot__eye" cx="84" cy="74" r="8" />
+              <circle class="robot__eye" cx="116" cy="74" r="8" />
+            </g>
+            <g class="part" data-part="chassis">
+              <rect x="90" y="100" width="20" height="10" />
+              <rect x="50" y="110" width="100" height="80" rx="6" />
+              <rect x="60" y="190" width="24" height="32" rx="3" />
+              <rect x="116" y="190" width="24" height="32" rx="3" />
+            </g>
+            <g class="part" data-part="processor">
+              <rect class="robot__chip" x="82" y="130" width="36" height="36" />
+              <path d="M88 124v6M100 124v6M112 124v6M88 166v6M100 166v6M112 166v6M76 136h6M76 148h6M76 160h6M118 136h6M118 148h6M118 160h6" />
+            </g>
+            <g class="part" data-part="arms">
+              <rect x="24" y="116" width="20" height="58" rx="6" />
+              <rect x="156" y="116" width="20" height="58" rx="6" />
+              <path d="M26 174v10M42 174v10M158 174v10M174 174v10" />
+            </g>
+          </svg>
+          <div class="game__status">
+            <span class="label">Parts installed</span>
+            <span class="game__count">0 / 5</span>
+            <div class="game__bar" aria-hidden="true"><span></span></div>
+            <button type="button" class="game__reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="game__card" aria-live="polite">
+          <span class="label">Workshop log</span>
+          <h2>An unassembled robot.</h2>
+          <p>Five stations, five parts. Each station holds one part of the robot — and one part of my story.
+            Drive to any of them to install its part.</p>
+        </div>
+
+        <div class="game__done" hidden>
+          <span class="label">System online</span>
+          <p>All five parts installed. That's the whole story — want it on one page?</p>
+          <button type="button" class="btn btn--primary" data-view="resume">Read the full résumé</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plain résumé: the single source of content for the game above. -->
+    <section class="resume container" id="resume" aria-label="Résumé">
+
+      <article class="resume__section" id="background" data-station="Origin" data-part="chassis">
+        <span class="label">01 · Background</span>
+        <h2>From Baku, building since early on</h2>
+        <p>I'm from Baku, Azerbaijan. Technology caught my interest early, and coding stuck once I
+          realised how much of the future is going to be built with it. Since then I've kept
+          exploring programming and growing my skills, one project at a time.</p>
+      </article>
+
+      <article class="resume__section" id="education" data-station="Academy" data-part="processor">
+        <span class="label">02 · Education</span>
+        <h2>Education</h2>
+        <ul class="resume__list">
+          <li>
+            <strong>ADA University</strong>
+            <span>Computer Engineering — currently studying</span>
+          </li>
+          <li>
+            <strong>Young Talents Lyceum</strong> <span lang="az">(Gənc İstedadlar Liseyi)</span>
+            <span>Secondary education — completed</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="resume__section" id="skills" data-station="Toolbench" data-part="arms">
+        <span class="label">03 · Skills</span>
+        <h2>Skills &amp; tools</h2>
+        <ul class="resume__list skills">
+          <li><strong>C#</strong><span class="tag">Comfortable</span><span>My main language — mostly backend development.</span></li>
+          <li><strong>HTML, CSS, JavaScript</strong><span class="tag">Familiar</span><span>Frontend development; this website is built with them.</span></li>
+          <li><strong>C</strong><span class="tag">Learning</span><span>To get a firmer grip on how programs work underneath.</span></li>
+          <li><strong>AI-assisted development</strong><span class="tag">Comfortable</span><span>I use Claude and ChatGPT to explore solutions and work faster — and still practise coding on my own so my problem-solving stays sharp.</span></li>
+          <li><strong>English</strong><span class="tag">C1 · Advanced</span><span>Working language for study and code.</span></li>
+        </ul>
+      </article>
+
+      <article class="resume__section" id="achievements" data-station="Trophy bay" data-part="sensors">
+        <span class="label">04 · Achievements &amp; activities</span>
+        <h2>Achievements &amp; activities</h2>
+        <ul class="resume__list">
+          <li>
+            <strong>Code Academy — Honour Diploma</strong>
+            <span>Full-Stack Development, with a focus on backend development in C#.</span>
+          </li>
+          <li>
+            <strong>Chess — 1500+ Elo</strong>
+            <span>On Chess.com as <a href="https://www.chess.com/member/YoldashBabayev" target="_blank" rel="noopener">YoldashBabayev</a>.</span>
+          </li>
+          <li>
+            <strong>Table tennis</strong>
+            <span>I like anything strategic and competitive — chess on the board, table tennis at the table.</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="resume__section" id="goals" data-station="Horizon" data-part="antenna">
+        <span class="label">05 · Interests &amp; goals</span>
+        <h2>Where I'm heading</h2>
+        <p>Away from the screen: chess, table tennis and LEGO puzzles. On it: software development
+          and, more and more, game development.</p>
+        <p>Long term, I want to be a professional game developer — ideally at a large studio like
+          Rockstar Games. I'm curious how games at that scale get designed, built and brought to life.</p>
+      </article>
+
     </section>
   </main>
 
