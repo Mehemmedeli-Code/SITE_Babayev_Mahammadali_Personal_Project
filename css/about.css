@@ -80,3 +80,237 @@
   .resume { grid-template-columns: 1fr; }
   .resume__section:nth-child(3) { grid-row: auto; }
 }
+
+/* ==========================================================================
+   Build the Bot — gamified résumé
+   ========================================================================== */
+.game {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.game[hidden] { display: none; }
+
+/* ---------- Map: a 9 × 7 workshop floor ---------- */
+.board {
+  --cols: 9;
+  --rows: 7;
+  position: relative;
+  aspect-ratio: 9 / 7;
+  border: 1px solid var(--line);
+  background-color: rgba(6, 24, 46, 0.6);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / var(--cols)) calc(100% / var(--rows));
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Everything on the board sits on a tile: --x / --y are set from JS */
+.tile,
+.board__bot {
+  position: absolute;
+  left: calc(var(--x) * 100% / var(--cols));
+  top: calc(var(--y) * 100% / var(--rows));
+  width: calc(100% / var(--cols));
+  height: calc(100% / var(--rows));
+}
+
+/* Suggested route between stations, drawn like a circuit trace */
+.board__route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.board__route polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-dasharray: 4 6;
+  opacity: 0.35;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Obstacles: integrated circuits on the workshop floor */
+.tile--wall::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  background: #08192f;
+  border: 1px solid var(--line);
+  box-shadow:
+    -5px 0 0 -3px var(--ink-dim), 5px 0 0 -3px var(--ink-dim);
+}
+
+/* Stations */
+.tile--station {
+  display: grid;
+  place-items: center;
+}
+.tile--station::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1.5px dashed var(--accent);
+  transition: background-color 0.3s, border-style 0.3s;
+}
+.tile--station span {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 1.4vw, 0.85rem);
+  font-weight: 500;
+  color: var(--accent);
+}
+.tile--station.is-done::before { background: var(--accent); border-style: solid; }
+.tile--station.is-done span { color: var(--paper); }
+
+/* The player */
+.board__bot {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  transition: left 0.14s linear, top 0.14s linear;
+  pointer-events: none;
+}
+.board__bot svg {
+  width: 72%;
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.board__bot.is-left svg { transform: scaleX(-1); }
+.board__eye { fill: var(--paper); stroke: none; }
+.board__bot.is-bump svg { animation: bump 0.25s; }
+
+@keyframes bump {
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.board:focus-visible { outline-offset: 4px; }
+
+.game__hint { display: block; margin-top: 0.9rem; color: var(--ink-dim); }
+
+/* Station legend — also works as buttons (tap / keyboard / screen reader) */
+.game__stations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.game__stations button {
+  display: inline-flex;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.game__stations button:hover { color: var(--ink); border-color: var(--ink-dim); }
+.game__stations b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+.game__stations .is-done { color: var(--ink); border-color: var(--accent); }
+.game__stations .is-done::after { content: "✓"; color: var(--accent); }
+
+/* ---------- Side panel: robot + log card ---------- */
+.game__side { display: grid; gap: 1.25rem; }
+
+.game__assembly {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  background: rgba(15, 47, 87, 0.55);
+}
+
+/* Robot parts: dashed outline until installed */
+.robot .part {
+  fill: none;
+  stroke: rgba(169, 191, 220, 0.55);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  transition: fill 0.4s, stroke 0.4s;
+}
+.robot .part.is-on {
+  fill: var(--paper-raised);
+  stroke: var(--ink);
+  stroke-dasharray: none;
+  animation: install 0.5s var(--ease);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.robot .part.is-on .robot__chip { fill: var(--accent); }
+.robot .part[data-part="antenna"].is-on circle { fill: var(--accent); }
+.robot.is-online .robot__eye {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+.robot.is-online .part[data-part="antenna"] circle { animation: blink 1.2s infinite; }
+
+@keyframes install {
+  from { transform: scale(1.15); opacity: 0; }
+}
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+
+.game__status { display: grid; gap: 0.5rem; justify-items: start; }
+.game__count { font-size: 2rem; font-weight: 700; line-height: 1; }
+.game__bar {
+  width: 100%;
+  height: 6px;
+  border: 1px solid var(--line);
+}
+.game__bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.4s var(--ease);
+}
+.game__reset {
+  margin-top: 0.25rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.game__reset:hover { color: var(--ink); }
+
+.game__card,
+.game__done {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  background: rgba(15, 47, 87, 0.55);
+}
+.game__card { min-height: 14rem; scroll-margin-top: calc(var(--nav-height) + 1rem); }
+.game__card h2 { margin-block: 0.6rem 0.9rem; font-size: 1.4rem; }
+.game__card p + p { margin-top: 0.8rem; }
+.game__card a { color: var(--accent); }
+.game__card.is-new { animation: rise 0.4s var(--ease); }
+
+.game__done { border-color: var(--accent); }
+.game__done p { margin-block: 0.5rem 1rem; }
+.game__done[hidden] { display: none; }
+
+@media (max-width: 960px) {
+  .game { grid-template-columns: 1fr; }
+  .game__card { order: -1; }   /* station text right under the map */
+}
+@media (max-width: 480px) {
+  .game__assembly { grid-template-columns: 7rem 1fr; padding: 1rem; }
+}
