@@ -350,6 +350,11 @@ p { max-width: 65ch; }
   line-height: 0.95;
 }
 
+/* Smallest phones (320px): "Mahammadali" is wider than the screen at 3rem */
+@media (max-width: 359px) {
+  .hero__name { font-size: 2.6rem; }
+}
+
 .hero__intro {
   font-size: 1.15rem;
   color: var(--ink-dim);
