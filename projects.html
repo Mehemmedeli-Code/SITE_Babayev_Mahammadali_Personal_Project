@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/projects.css">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -38,10 +39,216 @@
   </header>
 
   <main id="main">
-    <section class="page-head container">
+    <section class="page-head projects-head container">
       <span class="label">Sheet 03 — Projects</span>
       <h1>Projects</h1>
+      <p class="projects-head__lead">
+        Three team projects from SITE 1101 – Principles of Information Systems at ADA University,
+        built with Group 17: Rasul Guliyev, Fatima Humbatova, Nuray Paniyeva and me — plus
+        WatchingYou, a platform I design, build and run on my own.
+      </p>
+      <ol class="projects-index">
+        <li><a href="#logic-gates"><span>01</span>Logic gates</a></li>
+        <li><a href="#hour-of-code"><span>02</span>Hour of Code</a></li>
+        <li><a href="#robotics"><span>03</span>Robotics</a></li>
+        <li><a href="#watchingyou"><span>04</span>WatchingYou</a></li>
+      </ol>
     </section>
+
+    <!-- ===== Project 1 ===== -->
+    <article class="project container" id="logic-gates">
+      <div class="project__media">
+        <video controls preload="none" playsinline width="1280" height="720"
+               poster="assets/img/projects/logic-gates-poster.jpg">
+          <source src="assets/video/project1-logic-gates.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="project__text">
+        <span class="label">Project 01 · Hardware</span>
+        <h2>How does hardware work? Logic gates from transistors</h2>
+        <p>
+          We built the three basic logic gates — NOT, AND and OR — from scratch on a solderless
+          breadboard in the ADA University Makerspace. Each gate is made of PN2222 NPN transistors
+          and resistors, with push-buttons as inputs and an LED as the output. Then we filmed the
+          build step by step and explained why each gate behaves the way it does. As a bonus, we
+          also built an XOR gate.
+        </p>
+        <p class="project__role">My part: I was the group leader of Team 17. I organised our lab visits and took charge of the bonus XOR gate, which we built together with another team.</p>
+        <dl class="project__meta">
+          <div><dt class="label">Role</dt><dd>Group leader</dd></div>
+          <div><dt class="label">Team</dt><dd>Group 17</dd></div>
+          <div><dt class="label">Where</dt><dd>Makerspace lab</dd></div>
+          <div><dt class="label">Parts</dt><dd>PN2222 transistors, resistors, buttons, LEDs</dd></div>
+        </dl>
+      </div>
+
+      <div class="project__gallery">
+        <figure>
+          <img src="assets/img/projects/logic-gates-wiring.jpg" width="1280" height="720" loading="lazy"
+               alt="A team member wiring a transistor circuit on a breadboard">
+          <figcaption>Wiring a gate on the breadboard</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/projects/logic-gates-test.jpg" width="1280" height="720" loading="lazy"
+               alt="Close-up of a finished breadboard circuit being tested by pressing its buttons">
+          <figcaption>Testing inputs with the push-buttons</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/projects/logic-gates-team.jpg" width="1280" height="720" loading="lazy"
+               alt="Group 17 and classmates standing around the finished circuits in the Makerspace">
+          <figcaption>The team in the Makerspace</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ===== Project 2 ===== -->
+    <article class="project project--reverse container" id="hour-of-code">
+      <div class="project__media project__media--pair">
+        <figure>
+          <video controls preload="none" playsinline width="960" height="540"
+                 poster="assets/img/projects/hour-of-code-poster.jpg">
+            <source src="assets/video/hour-of-code-part1.mp4" type="video/mp4">
+          </video>
+          <figcaption class="label">Part 1 — the lesson</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" playsinline width="960" height="540"
+                 poster="assets/img/projects/hour-of-code-presenting.jpg">
+            <source src="assets/video/hour-of-code-part2.mp4" type="video/mp4">
+          </video>
+          <figcaption class="label">Part 2 — coding & certificates</figcaption>
+        </figure>
+      </div>
+
+      <div class="project__text">
+        <span class="label">Project 02 · Hour of Code</span>
+        <h2>Hour of Code: teaching a coding lesson at a local school</h2>
+        <p>
+          As part of the global Hour of Code (Hour of AI) campaign during Computer Science
+          Education Week, our team organised and ran a coding lesson for schoolchildren at a
+          local school. We introduced ADA University, taught the basics of algorithms and
+          programming with Microsoft MakeCode and block-based coding games, and handed out
+          certificates at the end. The event was registered on CSforAll.
+        </p>
+        <p class="project__role">My part: I led the teaching session. From a laptop at the teacher's desk I showed the coding exercises on the smartboard and explained them to the students, and at the end I helped hand out the CS Education Week certificates.</p>
+        <dl class="project__meta">
+          <div><dt class="label">Role</dt><dd>Led the lesson</dd></div>
+          <div><dt class="label">Team</dt><dd>Group 17</dd></div>
+          <div><dt class="label">Tools</dt><dd>Microsoft MakeCode, block-based games</dd></div>
+          <div><dt class="label">Campaign</dt><dd>Hour of Code / Hour of AI, CS Ed Week</dd></div>
+        </dl>
+      </div>
+
+      <div class="project__gallery">
+        <figure>
+          <img src="assets/img/projects/hour-of-code-team.jpg" width="1280" height="720" loading="lazy"
+               alt="The four Group 17 members outside the school before the lesson">
+          <figcaption>Arriving at the school</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/projects/hour-of-code-makecode.jpg" width="1280" height="720" loading="lazy"
+               alt="A laptop showing a block-based coding exercise in the classroom">
+          <figcaption>Block-based coding on MakeCode</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/projects/hour-of-code-poster.jpg" width="1280" height="720" loading="lazy"
+               alt="A team member presenting at the classroom board while students watch">
+          <figcaption>Explaining algorithms on the board</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ===== Project 3 ===== -->
+    <article class="project container" id="robotics">
+      <div class="project__media project__media--tall">
+        <video controls preload="none" playsinline width="720" height="762"
+               poster="assets/img/projects/robotics-poster.jpg">
+          <source src="assets/video/robotics-line-follower.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="project__text">
+        <span class="label">Project 03 · Robotics</span>
+        <h2>A LEGO EV3 robot that follows a line on its own</h2>
+        <p>
+          Inspired by the iRobot Root drawing robot, we programmed a LEGO Mindstorms EV3 to follow
+          a black line, writing the program in JavaScript with MakeCode. The colour sensor's
+          readings are smoothed and fed into a PD controller — proportional and derivative gains —
+          that steers the robot. It slows down in curves, and if it loses the line it searches left
+          and right until it finds it again. We tested it on a predefined track in the RoboLab.
+        </p>
+        <p class="project__role">My part: I tested the robot on the track and helped tune the program — the PD steering, the speed settings and the “lost line” search routine.</p>
+        <dl class="project__meta">
+          <div><dt class="label">Role</dt><dd>Testing &amp; tuning</dd></div>
+          <div><dt class="label">Team</dt><dd>Group 17</dd></div>
+          <div><dt class="label">Hardware</dt><dd>LEGO Mindstorms EV3, colour sensor</dd></div>
+          <div><dt class="label">Code</dt><dd>JavaScript in MakeCode, PD control</dd></div>
+        </dl>
+      </div>
+
+      <div class="project__gallery">
+        <figure>
+          <img src="assets/img/projects/robotics-team.jpg" width="1080" height="608" loading="lazy"
+               alt="Group 17 standing in front of a window overlooking the city">
+          <figcaption>Group 17</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/projects/robotics-code.jpg" width="720" height="762" loading="lazy"
+               alt="The line-follower program in the MakeCode JavaScript editor">
+          <figcaption>The control code in MakeCode</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/projects/robotics-lab.jpg" width="1080" height="608" loading="lazy"
+               alt="A team member in the RoboLab with test tables and equipment behind her">
+          <figcaption>Testing in the RoboLab</figcaption>
+        </figure>
+      </div>
+    </article>
+    <!-- ===== Project 4: personal ===== -->
+    <article class="project project--reverse container" id="watchingyou">
+      <div class="project__media">
+        <a class="browser" href="https://watchingyou.az" target="_blank" rel="noopener">
+          <div class="browser__bar" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span class="browser__url">watchingyou.az</span>
+          </div>
+          <img src="assets/img/projects/watchingyou-home.jpg" width="1280" height="800" loading="lazy"
+               alt="The WatchingYou home page: film posters in the background, the headline “Films, cinema tickets and more — in one place”, and the free week and Watching PRO plans">
+        </a>
+        <a class="btn btn--primary project__visit" href="https://watchingyou.az" target="_blank" rel="noopener">
+          Visit watchingyou.az <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="project__text">
+        <span class="label">Project 04 · Personal · Live</span>
+        <h2>WatchingYou: a cinema and film-community platform for Azerbaijan</h2>
+        <p>
+          WatchingYou is a live platform where people browse the film catalogue, book cinema seats
+          online and get QR-code tickets. They can also find someone to go to the cinema with
+          through SearchingYou, share their own short films and message each other. It runs on the
+          web and as a phone app, in Azerbaijani, English, Russian and Turkish.
+        </p>
+        <p class="project__role">My part: I designed and built the whole product, and I run it in production myself.</p>
+        <dl class="project__meta">
+          <div><dt class="label">Backend</dt><dd>ASP.NET Core (.NET 10) modular monolith, EF Core, SQL Server, SignalR</dd></div>
+          <div><dt class="label">Frontend</dt><dd>React 19, TypeScript, Vite; Capacitor for the phone app</dd></div>
+          <div><dt class="label">Services</dt><dd>Stripe Checkout, SMTP e-mail</dd></div>
+          <div><dt class="label">Infra</dt><dd>Docker Compose on DigitalOcean, Caddy (HTTPS), nightly backups</dd></div>
+          <div><dt class="label">Quality</dt><dd>126 unit tests, ~500 end-to-end API checks, headless-browser checks per user role</dd></div>
+        </dl>
+      </div>
+
+      <ul class="project__features">
+        <li><h3>Cinema booking</h3><p>Live seat map, promo codes and loyalty points, PDF tickets with a QR code per seat, refunds, and a door check-in app that scans tickets.</p></li>
+        <li><h3>Back office</h3><p>Box office, snack bar, cash shifts, scheduling, pricing, distributor settlement and sales reports for cinema staff.</p></li>
+        <li><h3>Watching PRO</h3><p>A subscription plan with a free first week.</p></li>
+        <li><h3>SearchingYou</h3><p>Post “looking for company for this film”, others join, and the group closes once it is full.</p></li>
+        <li><h3>Community</h3><p>Profiles with posts, real-time direct messages, a short-film studio with moderation, and a help desk.</p></li>
+        <li><h3>Security</h3><p>Account lockout, a staff PIN gate, rate limiting, a Content Security Policy, CSRF protection and an audit log.</p></li>
+      </ul>
+    </article>
   </main>
 
   <footer class="site-footer">
